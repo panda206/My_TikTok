@@ -59,15 +59,7 @@ app.whenReady().then(() => {
 
     createWindow();
     
-    setInterval(() => {
-
-        broadcast({
-            type: "chat",
-            user: "SYSTEM",
-            message: "测试消息"
-        });
-
-    }, 3000);
+    
     // ============================
     // 🎯 IPC：连接 TikTok
     // ============================

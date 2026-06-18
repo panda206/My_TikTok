@@ -6,15 +6,15 @@ const app: express.Express = express();
 
 const overlayPath = path.join(__dirname, "../../dist/overlay");
 
-app.use(express.static(overlayPath));
+// 挂载到 /overlay
+app.use("/overlay", express.static(overlayPath));
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(overlayPath, "index.html"));
-});
 
 const PORT = 3000;
 
 app.listen(PORT, () => {
     console.log("\n🚀 OBS Server 已启动");
-    console.log(`👉 http://localhost:${PORT}`);
+    console.log(`消息框： http://localhost:${PORT}/overlay/message`);
+    console.log(`排行榜： http://localhost:${PORT}/overlay/rank`);
+    console.log(`礼物榜： http://localhost:${PORT}/overlay/gift`);
 });

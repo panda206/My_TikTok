@@ -6,7 +6,7 @@
   "scripts": {
     "clean": "rimraf dist",
     "copy:html": "copyfiles -u 2 src/renderer/**/*.html dist/renderer",
-    "copy:overlay": "copyfiles -u 2 src/overlay/**/*.html src/overlay/**/*.css dist/overlay",
+    "copy:overlay": "copyfiles -u 2 \"src/overlay/**/*.{html,css}\" dist/overlay",
     "build:main": "tsc -p tsconfig.main.json",
     "build:renderer": "tsc -p tsconfig.renderer.json",
     "build:server": "tsc -p tsconfig.server.json",
